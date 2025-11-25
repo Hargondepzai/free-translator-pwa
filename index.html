@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Translate — PWA</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#1e90ff"/>
+</head>
+<body>
+  <header>
+    <h1>Free Translate</h1>
+    <button id="installBtn" class="hidden">Install</button>
+  </header>
+
+  <main>
+    <label class="lbl">From (auto-detect)
+      <textarea id="source" placeholder="Type or paste text here" rows="6"></textarea>
+    </label>
+
+    <div class="row">
+      <label>To:
+        <select id="target">
+          <option value="vi">Vietnamese (vi)</option>
+          <option value="en">English (en)</option>
+          <option value="ja">Japanese (ja)</option>
+          <option value="zh">Chinese (zh)</option>
+          <option value="fr">French (fr)</option>
+          <option value="es">Spanish (es)</option>
+        </select>
+      </label>
+      <button id="go">Translate</button>
+    </div>
+
+    <label class="lbl">Result
+      <textarea id="result" rows="6" readonly></textarea>
+    </label>
+
+    <div class="controls">
+      <button id="copy">Copy</button>
+      <button id="clear">Clear</button>
+      <div id="status" class="status"></div>
+    </div>
+
+    <section class="note">
+      <strong>How it works</strong>
+      <p>App tries LibreTranslate → MyMemory → Lingva (fallback) — all free public endpoints. No keys required.</p>
+      <p>To install on mobile: open this page in Chrome on your phone and choose <em>Add to Home screen</em> (or Install).</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
